@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shviii ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #1a1a1a, #000);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.msg {
+  padding: 10px 15px;
+  margin: 10px;
+  border-radius: 15px;
+  max-width: 70%;
+  animation: fade 0.5s;
+}
+
+.me {
+  background: #ff4d6d;
+  align-self: flex-end;
+}
+
+.her {
+  background: #333;
+}
+
+#chat {
+  display: flex;
+  flex-direction: column;
+}
+
+input, button {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 10px;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+@keyframes fade {
+  from {opacity:0; transform: translateY(10px);}
+  to {opacity:1;}
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh);}
+  100% { transform: translateY(-10vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <div id="chat"></div>
+</div>
+
+<script>
+
+const chat = document.getElementById("chat");
+
+function addMsg(text, type="me") {
+  const div = document.createElement("div");
+  div.className = "msg " + type;
+  div.innerText = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// 💬 AUTO STORY FLOW
+async function start() {
+
+  addMsg("Happy 3rd Anniversary in advance ❤️🥺", "me");
+  await delay(1500);
+
+  addMsg("Tane kai rite samjavu...", "her");
+  await delay(1000);
+
+  addMsg("Tu ketli khaas lage che mara mate ❤️", "her");
+  await delay(1500);
+
+  addMsg("Oyeee 😤❤️ aavu cute na dekh 😭😂", "me");
+  await delay(1500);
+
+  addMsg("25/09/2024 💋 yaad che? 😏", "me");
+  await delay(1500);
+
+  startGame();
+}
+
+function delay(ms) {
+  return new Promise(res => setTimeout(res, ms));
+}
+
+// 🎮 GAME
+let round = 1;
+let myScore = 0;
+let herScore = 0;
+
+function startGame() {
+  addMsg("🎮 Let's play Stone Paper Scissors 😏❤️", "me");
+
+  setTimeout(() => playRound(), 1500);
+}
+
+function playRound() {
+  addMsg(`Round ${round}... 1…2…3…`, "me");
+
+  setTimeout(() => {
+    addInput();
+  }, 1500);
+}
+
+function addInput() {
+  const input = document.createElement("input");
+  input.placeholder = "stone / paper / scissors";
+
+  const btn = document.createElement("button");
+  btn.innerText = "Submit";
+
+  btn.onclick = () => {
+    let val = input.value.toLowerCase();
+    chat.removeChild(input);
+    chat.removeChild(btn);
+
+    addMsg("You: " + val, "her");
+
+    if (val === "stone") {
+      myScore++;
+      addMsg("I win 😏❤️");
+    } else if (val === "scissors") {
+      herScore++;
+      addMsg("You win 😤❤️");
+    } else {
+      addMsg("Tie 😄");
+    }
+
+    round++;
+
+    if (round <= 3) {
+      setTimeout(playRound, 1500);
+    } else {
+      showResult();
+    }
+  };
+
+  chat.appendChild(input);
+  chat.appendChild(btn);
+}
+
+function showResult() {
+
+  if (myScore > herScore) {
+    addMsg("I WON 😏❤️", "me");
+    addMsg("Now it's a dare 😤💋", "me");
+    addMsg("Next time we meet = KISS 💋", "me");
+  } else {
+    addMsg("You WON 😤❤️", "me");
+    addMsg("I will kiss you first 😏💋", "me");
+  }
+
+  setTimeout(addMusicButton, 2000);
+}
+
+// 🎶 MUSIC
+function addMusicButton() {
+  const btn = document.createElement("button");
+  btn.innerText = "🎶 Play Our Song";
+
+  btn.onclick = () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/mt9xg0mmt28?autoplay=1&loop=1&playlist=mt9xg0mmt28";
+    iframe.width = "0";
+    iframe.height = "0";
+    iframe.allow = "autoplay";
+    document.body.appendChild(iframe);
+  };
+
+  chat.appendChild(btn);
+}
+
+// 💖 HEARTS
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+start();
+
+</script>
+
+</body>
+</html>
